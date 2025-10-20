@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rush Tech - Shop Products</title>
+  <link rel="stylesheet" href="stylesheet.css" />
+ <style>
+     body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+header {
+    background-color: #0073e6;
+    color: white;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+header h1 {
+    display: inline-block;
+    margin-left: 20px;
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+header nav {
+    float: right;
+    margin-right: 20px;
+}
+
+header nav a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+header nav a:hover {
+    color: #ff9900;
+}
+
+    
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+      width: 100%;
+      max-height: 160px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .product-card h3 {
+      color: #004aad;
+      margin-top: 15px;
+      font-size: 1.1rem;
+    }
+
+    .product-card p {
+      color: #555;
+      font-size: 0.9rem;
+      margin: 5px 0 10px;
+    }
+
+    .product-card .price {
+      font-weight: bold;
+      color: #0078ff;
+    }
+    
+
+    .view-btn {
+      background: #004aad;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .view-btn:hover {
+      background: #006eff;
+    }
+ 
+ </style>
+</head>
+<body>
+    <!-- HEADER -->
+  <header>
+        <div class="container header-container">
+            <h1>RushTechParts</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">Cart</a>
+                <a href="login.html">Login</a>
+            </nav>
+        </div>
+    </header>
+
+
+
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="images/RAM.webp" alt="RAM">
+      <h3>DDR4 16GB RAM</h3>
+      <p>High-speed performance for multitasking.</p>
+      <p class="price">$79.99</p>
+      <a href="product_detail.html?product=RAM" class="view-btn">View Product</a>
+    </div>
+
+    <div class="product-card">
+      <img src="images/ssd.webp" alt="SSD">
+      <h3>1TB Solid State Drive</h3>
+      <p>Fast storage and reliable performance.</p>
+      <p class="price">$109.99</p>
+      <a href="product_detail.html?product=SSD%201%20TB" class="view-btn">View Product</a>
+    </div>
+
+    <div class="product-card">
+      <img src="images/GCARD.webp" alt="Graphics Card">
+      <h3>NVIDIA RTX 3060</h3>
+      <p>Powerful GPU for gaming & rendering.</p>
+      <p class="price">$389.99</p>
+      <a href="product_detail.html?product=Graphics%20Card" class="view-btn">View Product</a>
+    </div>
+
+    <div class="product-card">
+      <img src="images/motherboard.webp" alt="Motherboard">
+      <h3>ASUS Prime B550M</h3>
+      <p>Durable motherboard with Ryzen support.</p>
+      <p class="price">$149.99</p>
+      <a href="product_detail.html?product=Motherboard" class="view-btn">View Product</a>
+    </div>
+
+    <div class="product-card">
+      <img src="images/DISPLAY.webp" alt="Display Screen">
+      <h3>15.6-inch FHD Display</h3>
+      <p>Bright, anti-glare replacement screen.</p>
+      <p class="price">$89.99</p>
+      <a href="product_detail.html?product=Display%20Screen" class="view-btn">View Product</a>
+    </div>
+
+    <div class="product-card">
+      <img src="images/BATTERY.webp" alt="Battery">
+      <h3>Laptop Battery 6-Cell</h3>
+      <p>Reliable power backup for longer use.</p>
+      <p class="price">$49.99</p>
+      <a href="product_detail.html?product=Battery" class="view-btn">View Product</a>
+    </div>
+
+    <div class="product-card">
+      <img src="images/CHARGER.webp" alt="Power Adapter">
+      <h3>65W Power Adapter</h3>
+      <p>Universal fast charger with surge protection.</p>
+      <p class="price">$39.99</p>
+      <a href="product_detail.html?product=Power%20adapters" class="view-btn">View Product</a>
+    </div>
+
+    <div class="product-card">
+      <img src="images/HINGES.webp" alt="Hinges">
+      <h3>Laptop Hinges</h3>
+      <p>Strong replacement hinges for laptops.</p>
+      <p class="price">$19.99</p>
+      <a href="product_detail.html?product=Hinges" class="view-btn">View Product</a>
+    </div>
+
+    <div class="product-card">
+      <img src="images/WEBCAM.webp" alt="Webcam">
+      <h3>HD USB Webcam</h3>
+      <p>Crystal-clear video and sound for meetings.</p>
+      <p class="price">$34.99</p>
+      <a href="product_detail.html?product=Webcam" class="view-btn">View Product</a>
+    </div>
+
+    <div class="product-card">
+      <img src="images/CMOS.webp" alt="CMOS Battery">
+      <h3>CMOS Coin Cell Battery</h3>
+      <p>Reliable BIOS backup for your motherboard.</p>
+      <p class="price">$6.99</p>
+      <a href="product_detail.html?product=CMOS%20Battery" class="view-btn">View Product</a>
+    </div>
+
+    <div class="product-card">
+      <img src="images/WIFICARD.webp" alt="WiFi Card">
+      <h3>Intel AX200 WiFi 6 Card</h3>
+      <p>Ultra-fast wireless with Bluetooth 5.1.</p>
+      <p class="price">$44.99</p>
+      <a href="product_detail.html?product=WiFi%20Card" class="view-btn">View Product</a>
+    </div>
+
+    <div class="product-card">
+      <img src="images/KEYBOARD.webp" alt="Mechanical Keyboard">
+      <h3>RGB Mechanical Keyboard</h3>
+      <p>Durable and responsive keyboard with lights.</p>
+      <p class="price">$79.99</p>
+      <a href="product_detail.html?product=Mechanical%20Keyboard" class="view-btn">View Product</a>
+    </div>
+  </div>
+</body>
+</html>

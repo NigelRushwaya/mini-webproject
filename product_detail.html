@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - Rush Tech</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+      header {
+      background: linear-gradient(135deg, #007bff, #00d4ff);
+      color: #fff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .product-details-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      transition: transform 0.3s ease;
+    }
+
+    .product-details-container:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-image {
+      flex: 1 1 45%;
+      background: #f0f3f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .product-image img {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+
+    .product-info {
+      flex: 1 1 55%;
+      padding: 40px;
+    }
+
+    .product-info h2 {
+      color: #004aad;
+      margin-bottom: 15px;
+    }
+
+    .product-info p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: bold;
+      color: #0078ff;
+      margin-top: 10px;
+    }
+
+    .add-to-cart {
+      background: #004aad;
+      color: #fff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .add-to-cart:hover {
+      background: #006eff;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 15px;
+      color: #004aad;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .product-details-container {
+        flex-direction: column;
+      }
+      .product-info {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="product-details-container">
+    <div class="product-image">
+      <img id="productImage" src="images/" alt="Product Image">
+    </div>
+    <div class="product-info">
+      <h2 id="productName">Product Name</h2>
+      <p id="productDescription">Product description will appear here.</p>
+      <p class="price" id="productPrice">$0.00</p>
+      <button id="addToCartBtn" class="add-to-cart">Add to Cart</button>
+
+      <br>
+      <a href="products.html" class="back-btn">← Back to Products</a>
+    </div>
+  </div>
+
+  <script>
+    const products = {
+      "RAM": {
+        name: "DDR4 16GB RAM",
+        description: "High-speed DDR4 memory module offering excellent performance for gaming and multitasking.",
+        price: "$79.99",
+        image: "images/RAM.webp"
+      },
+      "SSD 1 TB": {
+        name: "1TB Solid State Drive (SSD)",
+        description: "Fast storage solution with lightning boot times and enhanced durability for laptops and desktops.",
+        price: "$109.99",
+        image: "images/SSD.webp"
+      },
+      "Graphics Card": {
+        name: "NVIDIA RTX 3060",
+        description: "Powerful graphics card for gaming, rendering, and AI processing with 12GB GDDR6 memory.",
+        price: "$389.99",
+        image: "images/GCARD.webp"
+      },
+      "Motherboard": {
+        name: "ASUS Prime B550M",
+        description: "Reliable motherboard with support for Ryzen CPUs, DDR4 memory, and PCIe 4.0 expansion.",
+        price: "$149.99",
+        image: "images/motherboard.webp"
+      },
+      "Display Screen": {
+        name: "15.6-inch FHD Display",
+        description: "Full HD laptop screen replacement with vivid colors and anti-glare coating.",
+        price: "$89.99",
+        image: "images/DISPLAY"
+      },
+      "Battery": {
+        name: "Laptop Battery 6-Cell",
+        description: "High-capacity rechargeable battery for extended power on the go.",
+        price: "$49.99",
+        image: "images/BATTERY.webp"
+      },
+      "Power adapters": {
+        name: "65W Power Adapter",
+        description: "Compatible with multiple laptop models. Fast charging and surge protection built-in.",
+        price: "$39.99",
+        image: "images/CHARGER.webp"
+      },
+      "Hinges": {
+        name: "Laptop Hinges Set",
+        description: "Durable replacement hinges compatible with major laptop brands.",
+        price: "$19.99",
+        image: "images/HINGES.webp"
+      },
+      "Webcam": {
+        name: "HD USB Webcam",
+        description: "1080p webcam with noise-cancelling microphone and plug-and-play functionality.",
+        price: "$34.99",
+        image: "images/WEBCAM.webp"
+      },
+      "CMOS Battery": {
+        name: "CMOS Coin Cell Battery",
+        description: "Reliable BIOS backup battery compatible with various laptop motherboards.",
+        price: "$6.99",
+        image: "images/CMOS.webp"
+      },
+      "WiFi Card": {
+        name: "Intel AX200 WiFi 6 Card",
+        description: "Ultra-fast wireless network card with Bluetooth 5.1 support.",
+        price: "$44.99",
+        image: "images/WIFICARD.webp"
+      },
+      "Mechanical Keyboard": {
+        name: "RGB Mechanical Keyboard",
+        description: "Backlit mechanical keyboard designed for comfort and durability with tactile switches.",
+        price: "$79.99",
+        image: "images/KEYBOARD.webp"
+      }
+    };
+
+    // Retrieve product name from URL query
+    const params = new URLSearchParams(window.location.search);
+   const productKey = decodeURIComponent(params.get("product"));
+
+
+    if (products[productKey]) {
+      const p = products[productKey];
+      document.getElementById("productName").innerText = p.name;
+      document.getElementById("productDescription").innerText = p.description;
+      document.getElementById("productPrice").innerText = p.price;
+      document.getElementById("productImage").src = p.image;
+    } else {
+      document.getElementById("productName").innerText = "Product Not Found";
+      document.getElementById("productDescription").innerText = "The product you’re looking for doesn’t exist.";
+    }
+    // Attach event listener to the Add to Cart button
+document.getElementById("addToCartBtn").addEventListener("click", function () {
+  if (!products[productKey]) {
+    alert("Product not found.");
+    return;
+  }
+
+  const product = products[productKey];
+
+  // Get current cart or initialize it
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // Add the current product to the cart
+  cart.push({
+    name: product.name,
+    price: parseFloat(product.price.replace('$', '')),  // convert "$79.99" → 79.99
+    image: product.image
+  });
+
+  // Save updated cart back to localStorage
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  // Optional: notify user
+  alert(`${product.name} has been added to your cart.`);
+});
+
+  </script>
+</body>
+</html>

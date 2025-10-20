@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | RushTechParts</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f7f8fa;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+      /* HEADER */
+    header {
+      background: linear-gradient(135deg, #007bff, #00d4ff);
+      color: #fff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #e0f7ff;
+    }
+       /* MAIN CART */
+    main {
+      flex: 1;
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      animation: fadeIn 0.8s ease-in;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2rem;
+      color: #007bff;
+    }
+
+    .cart-item {
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 123, 255, 0.15); /* blue shadow */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cart-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 20px rgba(0, 123, 255, 0.25);
+    }
+     .cart-item img {
+      width: 100px;
+      border-radius: 10px;
+    }
+
+    .item-details {
+      flex: 1;
+      margin-left: 20px;
+    }
+
+    .item-details h4 {
+      font-size: 1.2rem;
+      color: #007bff;
+    }
+
+    .item-details p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-top: 5px;
+    }
+
+    .item-price {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #007bff;
+    }
+
+    /* Checkout button */
+    .checkout-section {
+      margin-top: 40px;
+      text-align: center;
+    }
+        .checkout-btn {
+      background: linear-gradient(135deg, #007bff, #00d4ff);
+      color: #fff;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+      background: #0056b3;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      background: #f1f3f5;
+      color: #666;
+      padding: 20px;
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+        /* Responsive */
+    @media(max-width: 768px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .item-details {
+        margin: 15px 0;
+      }
+
+      .item-price {
+        align-self: flex-end;
+      }
+    }
+    .remove-btn {
+  background: #0c4f92;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  margin-left: 15px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.remove-btn:hover {
+  background: #d66230;
+}
+.back-home {
+  text-align: center;
+  margin: 30px 0 10px;
+}
+
+.home-btn {
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.home-btn:hover {
+  background-color: #0056b3;
+}
+
+
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">RushTechParts</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </nav>
+  </header>
+    <!-- MAIN CART -->
+  <main>
+    <h2>Your Cart 🛒</h2>
+    <div id="cartItems"></div>
+
+    <div class="checkout-section">
+      <a href ="checkout.html"
+      class="checkout-btn">Proceed to Checkout</a>
+    
+  <a href="products.html" class="home-btn">← Continue Shopping</a>
+ 
+
+      </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 RushTechParts. All rights reserved.
+  </footer>
+  <!-- JS -->
+ <script>
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartContainer = document.getElementById("cartItems");
+  let total = 0;
+
+  if (cart.length === 0) {
+    cartContainer.innerHTML = "<p style='text-align:center;color:#555;'>Your cart is empty. Start shopping now!</p>";
+  } else {
+    cart.forEach((item, index) => {
+      const itemTotal = item.price * (item.quantity || 1);
+      total += itemTotal;
+
+      const div = document.createElement("div");
+      div.classList.add("cart-item");
+
+      div.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <div class="item-details">
+          <h4>${item.name}</h4>
+          <p>$${item.price.toFixed(2)} each</p>
+        </div>
+        <div class="item-price">$${itemTotal.toFixed(2)}</div>
+        <button class="remove-btn" data-index="${index}">Remove</button>
+      `;
+
+      cartContainer.appendChild(div);
+    });
+
+    // Total price
+    const totalDiv = document.createElement("div");
+    totalDiv.style.textAlign = "right";
+    totalDiv.style.fontSize = "1.2rem";
+    totalDiv.style.fontWeight = "600";
+    totalDiv.style.marginTop = "20px";
+    totalDiv.innerHTML = `Total: <span style="color: #007bff;">$${total.toFixed(2)}</span>`;
+    cartContainer.appendChild(totalDiv);
+
+    // Save total for checkout page
+    localStorage.setItem("cartTotal", total.toFixed(2));
+  }
+
+  // Remove Item Event
+  document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("remove-btn")) {
+      const index = parseInt(e.target.getAttribute("data-index"));
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      location.reload(); // Reload page to update cart
+    }
+  });
+</script>
+
+
+
+
+
+
+
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
